@@ -1,0 +1,13 @@
+---
+# cPanel Git Version Control deploy for dubaiapprovalservices.com (GoDaddy server 198.12.236.217, cPanel user xq4rxtrzkqon).
+# Use: Git Version Control -> dubaiapprovalservices -> Manage -> Pull or Deploy ->
+#      "Update from Remote", then "Deploy HEAD Commit".
+# Copies the site files over the live folder. NEVER deletes anything on the server and never
+# copies permissions. Never copied: .git, this file, .htaccess, any config.php, admin/data
+# (live admin users/messages), db/, docs/, uploads/, *.md, *.zip, *.ps1 helper scripts.
+deployment:
+  tasks:
+    - /bin/echo "[deploy] /home/xq4rxtrzkqon/repositories/dubaiapprovalservices -> /home/xq4rxtrzkqon/public_html/dubaiapprovalservices.com"
+    - if [ ! -d "/home/xq4rxtrzkqon/repositories/dubaiapprovalservices" ] || [ ! -d "/home/xq4rxtrzkqon/public_html/dubaiapprovalservices.com" ]; then /bin/echo "[deploy] ABORTED - folder missing"; elif [ -x /usr/bin/rsync ]; then /usr/bin/rsync -rltv --no-perms --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r --exclude='.git' --exclude='.gitignore' --exclude='.gitattributes' --exclude='.cpanel.yml' --exclude='.htaccess' --exclude='config.php' --exclude='data' --exclude='db' --exclude='docs' --exclude='uploads' --exclude='*.md' --exclude='*.zip' --exclude='*.ps1' --exclude='extglob.FullName' --exclude='.vscode' --exclude='.claude' --exclude='.hintrc' "/home/xq4rxtrzkqon/repositories/dubaiapprovalservices/" "/home/xq4rxtrzkqon/public_html/dubaiapprovalservices.com/" && /bin/echo "[deploy] rsync OK"; else cd "/home/xq4rxtrzkqon/repositories/dubaiapprovalservices" && /bin/tar -cf - --exclude='.git' --exclude='.gitignore' --exclude='.gitattributes' --exclude='.cpanel.yml' --exclude='.htaccess' --exclude='config.php' --exclude='data' --exclude='db' --exclude='docs' --exclude='uploads' --exclude='*.md' --exclude='*.zip' --exclude='*.ps1' --exclude='extglob.FullName' --exclude='.vscode' --exclude='.claude' --exclude='.hintrc' . | ( cd "/home/xq4rxtrzkqon/public_html/dubaiapprovalservices.com" && /bin/tar --no-same-permissions --no-overwrite-dir -xvf - ) && /bin/echo "[deploy] tar copy OK"; fi
+    - /bin/chmod 755 /home/xq4rxtrzkqon/public_html/dubaiapprovalservices.com && /bin/echo "[deploy] site folder set to 755"
+    - /bin/echo "[deploy] finished"
