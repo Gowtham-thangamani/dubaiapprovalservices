@@ -227,7 +227,7 @@
             <div class="section-full p-tb80 inner-page-padding">
                 <div class="container">
                     <h2 class="text-center m-b30 heading-subtitle-lg" >Latest Articles on Dubai Engineering Approvals</h2>
-                    <div id="blogPostsContainer">
+                    <div id="blogPostsContainer"><div class="m-b30"><h4 class="post-title"><a href="villa-extension-permit-dubai-2027-guide">Villa Extension Permit in Dubai 2027: Step-by-Step Guide</a></h4><p>Adding a room, annex or roof floor to your villa? Here is the 2027 approval route in Dubai, from the master developer NOC to the completion certificate.</p></div><div class="m-b30"><h4 class="post-title"><a href="restaurant-fit-out-approval-dubai-checklist">Restaurant Fit-Out Approval Dubai: The Complete Checklist</a></h4><p>Restaurants need more approvals than any other fit-out. Use this checklist to plan Food Control, Civil Defence, gas and kitchen approvals before you build.</p></div><div class="m-b30"><h4 class="post-title"><a href="which-authority-approves-fit-out-dubai">Which Authority Approves Your Fit-Out in Dubai? (2027)</a></h4><p>Your fit-out authority depends on where the unit is. Here is how to tell whether Dubai Municipality, DDA, Trakhees or a free zone approves your office or shop.</p></div><div class="m-b30"><h4 class="post-title"><a href="dewa-load-increase-new-meter-guide">DEWA Load Increase & New Meter: How to Upgrade Your Power</a></h4><p>Adding AC, equipment, an extension or an EV charger? Here is how a DEWA load increase or a new meter connection works in Dubai.</p></div><div class="m-b30"><h4 class="post-title"><a href="home-ev-charger-installation-dubai-approvals">Home EV Charger in Dubai: Approvals You Need Before Installing</a></h4><p>Bought an electric car? Here is what it takes to install a compliant EV charger at your villa, apartment building or business in Dubai.</p></div><div class="m-b30"><h4 class="post-title"><a href="ramadan-tent-approval-dubai-2027">Ramadan Tent Approval Dubai 2027: Start Your Permits Now</a></h4><p>Ramadan 2027 is closer than it looks. Here is the approval timeline for hotels, restaurants and venues planning a Ramadan or iftar tent in Dubai.</p></div><div class="m-b30"><h4 class="post-title"><a href="dusup-noc-gas-pipeline-dubai-guide">DUSUP NOC Explained: Working Near Gas Pipelines in Dubai</a></h4><p>Excavating near a Dubai Supply Authority gas pipeline? Here is what a DUSUP NOC is, when you need one and how the e-NOC process works.</p></div><div class="m-b30"><h4 class="post-title"><a href="utility-noc-dubai-dewa-du-etisalat-rta">Utility NOCs in Dubai: DEWA, du, Etisalat, RTA & Sewerage</a></h4><p>Most Dubai projects need several service authority NOCs before digging or connecting. Here is the full list and how to get them in parallel.</p></div>
                         <div class="text-center p-tb40">
                             <i class="fa fa-spinner fa-spin fa-2x text-brand-primary" ></i>
                             <p class="m-t10 text-muted" >Loading articles...</p>
@@ -388,6 +388,15 @@ function formatDate(dateStr) {
     return { day: d.getDate(), month: months[d.getMonth()], year: d.getFullYear() };
 }
 
+var STATIC_POSTS = [{"title": "Villa Extension Permit in Dubai 2027: Step-by-Step Guide", "slug": "villa-extension-permit-dubai-2027-guide", "excerpt": "Adding a room, annex or roof floor to your villa? Here is the 2027 approval route in Dubai, from the master developer NOC to the completion certificate.", "image": "images/blog/default/villa-extension-permit-dubai-2027-guide.jpg", "date": "2026-12-09", "author": "Dubai Approvals Team"}, {"title": "Restaurant Fit-Out Approval Dubai: The Complete Checklist", "slug": "restaurant-fit-out-approval-dubai-checklist", "excerpt": "Restaurants need more approvals than any other fit-out. Use this checklist to plan Food Control, Civil Defence, gas and kitchen approvals before you build.", "image": "images/blog/default/restaurant-fit-out-approval-dubai-checklist.jpg", "date": "2026-12-09", "author": "Dubai Approvals Team"}, {"title": "Which Authority Approves Your Fit-Out in Dubai? (2027)", "slug": "which-authority-approves-fit-out-dubai", "excerpt": "Your fit-out authority depends on where the unit is. Here is how to tell whether Dubai Municipality, DDA, Trakhees or a free zone approves your office or shop.", "image": "images/blog/default/which-authority-approves-fit-out-dubai.jpg", "date": "2026-12-09", "author": "Dubai Approvals Team"}, {"title": "DEWA Load Increase & New Meter: How to Upgrade Your Power", "slug": "dewa-load-increase-new-meter-guide", "excerpt": "Adding AC, equipment, an extension or an EV charger? Here is how a DEWA load increase or a new meter connection works in Dubai.", "image": "images/blog/default/dewa-load-increase-new-meter-guide.jpg", "date": "2026-12-09", "author": "Dubai Approvals Team"}, {"title": "Home EV Charger in Dubai: Approvals You Need Before Installing", "slug": "home-ev-charger-installation-dubai-approvals", "excerpt": "Bought an electric car? Here is what it takes to install a compliant EV charger at your villa, apartment building or business in Dubai.", "image": "images/blog/default/home-ev-charger-installation-dubai-approvals.jpg", "date": "2026-12-09", "author": "Dubai Approvals Team"}, {"title": "Ramadan Tent Approval Dubai 2027: Start Your Permits Now", "slug": "ramadan-tent-approval-dubai-2027", "excerpt": "Ramadan 2027 is closer than it looks. Here is the approval timeline for hotels, restaurants and venues planning a Ramadan or iftar tent in Dubai.", "image": "images/blog/default/ramadan-tent-approval-dubai-2027.jpg", "date": "2026-12-09", "author": "Dubai Approvals Team"}, {"title": "DUSUP NOC Explained: Working Near Gas Pipelines in Dubai", "slug": "dusup-noc-gas-pipeline-dubai-guide", "excerpt": "Excavating near a Dubai Supply Authority gas pipeline? Here is what a DUSUP NOC is, when you need one and how the e-NOC process works.", "image": "images/blog/default/dusup-noc-gas-pipeline-dubai-guide.jpg", "date": "2026-12-09", "author": "Dubai Approvals Team"}, {"title": "Utility NOCs in Dubai: DEWA, du, Etisalat, RTA & Sewerage", "slug": "utility-noc-dubai-dewa-du-etisalat-rta", "excerpt": "Most Dubai projects need several service authority NOCs before digging or connecting. Here is the full list and how to get them in parallel.", "image": "images/blog/default/utility-noc-dubai-dewa-du-etisalat-rta.jpg", "date": "2026-12-09", "author": "Dubai Approvals Team"}];
+
+function mergePosts(apiPosts) {
+    var seen = {}, out = [];
+    STATIC_POSTS.concat(apiPosts || []).forEach(function(p) { if (!seen[p.slug]) { seen[p.slug] = 1; out.push(p); } });
+    out.sort(function(a, b) { return new Date(b.date) - new Date(a.date); });
+    return out;
+}
+
 function renderBlogPost(post) {
     var dt = formatDate(post.date);
     return '<div class="row m-b40">' +
@@ -497,18 +506,14 @@ $(document).ready(function() {
         url: 'admin/api/blog.php?action=public_list',
         dataType: 'json',
         success: function(res) {
-            if (res.success && res.posts && res.posts.length > 0) {
-                allBlogPosts = res.posts;
-                showPosts();
-                updateFooterRecentPosts(res.posts);
-            } else {
-                document.getElementById('blogPostsContainer').innerHTML =
-                    '<div class="text-center p-tb40"><p class="text-muted-light">No blog posts available yet. Check back soon!</p></div>';
-            }
+            allBlogPosts = mergePosts(res && res.success ? res.posts : []);
+            showPosts();
+            updateFooterRecentPosts(allBlogPosts);
         },
         error: function() {
-            document.getElementById('blogPostsContainer').innerHTML =
-                '<div class="text-center p-tb40"><p class="text-muted-light">Unable to load blog posts. Please try again later.</p></div>';
+            allBlogPosts = mergePosts([]);
+            showPosts();
+            updateFooterRecentPosts(allBlogPosts);
         }
     });
 });
