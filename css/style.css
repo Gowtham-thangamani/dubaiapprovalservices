@@ -618,13 +618,13 @@ table thead th {
 
 table td {
 	padding: 15px 10px !important;
-	word-break: break-all;
+	word-break: normal; overflow-wrap: anywhere;
 }
 
 
 @media only screen and ( max-width:360px) {
 	table td {
-		word-break: break-all;
+		word-break: normal; overflow-wrap: anywhere;
 	}
 }
 
